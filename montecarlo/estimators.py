@@ -32,3 +32,14 @@ def estimBirthday_prob(n_people, n_trials, rng, n_days=365):
         if has_shared_birthday(rnd_birthday(n_people, rng, n_days)):
             hits += 1
     return hits / n_trials
+
+# Estimator untuk mencari nilai k sampai terdapat kasus ultah kembar
+def firstCollisionTime(rng, n_days=365):
+    seen = set()
+    k = 0
+    while True:
+        k += 1
+        b = int(rng.integers(0, n_days))
+        if b in seen:
+            return k
+        seen.add(b)
